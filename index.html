@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>انقلوا عن… · منافع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#293AE0;--purple:#5746C6;--lp:#9286EA;
+  --navy:#0F1A3C;--bg:#EEF1F6;--lav:#E5E7FB;
+  --dark:#1A1A2E;--muted:#6B7280;--border:#D1D5DB;
+  --success:#16A34A;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--dark);direction:rtl;min-height:100vh;display:flex;flex-direction:column;}
+
+.header{background:linear-gradient(145deg,var(--navy),#1a2a6c,var(--blue));padding:48px 24px;text-align:center;position:relative;overflow:hidden;flex-shrink:0;}
+.header::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;border:1px solid rgba(255,255,255,.06);top:-120px;right:-80px;}
+.header::after{content:'';position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.05);bottom:-80px;left:-60px;}
+.header-inner{position:relative;z-index:1;}
+.header-badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);font-size:11px;letter-spacing:2px;padding:5px 16px;border-radius:20px;margin-bottom:16px;}
+.header-title{font-size:clamp(28px,5vw,46px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:8px;}
+.header-title span{color:var(--lp);}
+.header-sub{font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;max-width:460px;margin:0 auto;}
+
+.main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px;}
+
+.form-wrap{width:100%;max-width:600px;}
+
+.quote-card{background:var(--navy);border-radius:16px;padding:36px 40px;position:relative;overflow:hidden;margin-bottom:16px;}
+.quote-card::before{content:'"';position:absolute;font-size:160px;color:rgba(41,58,224,.12);bottom:-30px;left:10px;line-height:1;}
+.qc-label{font-size:9px;letter-spacing:4px;color:var(--lp);font-weight:700;text-transform:uppercase;margin-bottom:16px;}
+
+.field{margin-bottom:16px;}
+.field:last-child{margin-bottom:0;}
+label{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;}
+label span{color:#f87171;}
+input[type=text],textarea{
+  width:100%;border:1.5px solid rgba(255,255,255,.15);border-radius:9px;
+  padding:11px 14px;font-size:14px;font-family:'Cairo',sans-serif;
+  direction:rtl;background:rgba(255,255,255,.07);color:#fff;
+  outline:none;transition:border .2s;
+}
+input[type=text]::placeholder,textarea::placeholder{color:rgba(255,255,255,.3);}
+input[type=text]:focus,textarea:focus{border-color:var(--lp);background:rgba(255,255,255,.1);}
+textarea{min-height:150px;resize:vertical;line-height:1.8;}
+
+.field-hint{font-size:12px;color:rgba(255,255,255,.35);margin-bottom:7px;line-height:1.6;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+.char-count{font-size:11px;color:rgba(255,255,255,.3);text-align:left;margin-top:5px;}
+
+.month-row{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.month-row label{color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;margin-bottom:0;text-transform:none;letter-spacing:0;}
+.month-row select{flex:1;min-width:120px;border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;font-family:'Cairo',sans-serif;direction:rtl;background:#fff;color:var(--dark);outline:none;}
+.month-row select:focus{border-color:var(--blue);}
+
+.btn-submit{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer;width:100%;margin-top:4px;transition:all .3s;letter-spacing:.5px;}
+.btn-submit:hover{opacity:.9;transform:translateY(-1px);}
+
+.required-note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* RESULT */
+.result-wrap{display:none;}
+.result-wrap.show{display:block;}
+.result-success{background:#fff;border-radius:16px;padding:32px;text-align:center;margin-bottom:16px;border:1px solid var(--lav);}
+.result-success .big-icon{font-size:48px;margin-bottom:14px;}
+.result-success h2{font-size:22px;font-weight:900;color:var(--dark);margin-bottom:8px;}
+.result-success p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+.result-preview{background:var(--navy);border-radius:12px;padding:24px 28px;margin-bottom:14px;position:relative;}
+.result-preview::before{content:'"';position:absolute;font-size:100px;color:rgba(41,58,224,.1);bottom:-20px;left:10px;line-height:1;}
+.rp-name{font-size:18px;font-weight:900;color:#fff;margin-bottom:3px;}
+.rp-role{font-size:13px;color:var(--lp);margin-bottom:16px;}
+.rp-divider{width:36px;height:2px;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:1px;margin-bottom:14px;}
+.rp-text{font-size:14px;color:rgba(255,255,255,.75);line-height:1.8;font-style:italic;position:relative;z-index:1;}
+
+.code-box{background:#fff;border-radius:12px;padding:20px 22px;margin-bottom:12px;border:1px solid var(--lav);}
+.code-box-label{font-size:10px;letter-spacing:3px;color:var(--blue);font-weight:700;text-transform:uppercase;margin-bottom:8px;}
+.code-box-hint{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.6;}
+.code-textarea{width:100%;border:1.5px solid var(--border);border-radius:7px;padding:10px;font-size:10px;font-family:monospace;direction:ltr;resize:none;height:65px;outline:none;background:var(--bg);color:var(--dark);}
+.btn-copy{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:11px 20px;font-size:13px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;width:100%;margin-top:8px;transition:background .2s;}
+.btn-copy:hover{background:var(--purple);}
+.btn-copy.copied{background:var(--success);}
+.btn-restart{background:transparent;border:1.5px solid var(--border);color:var(--muted);border-radius:8px;padding:11px;font-size:13px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;width:100%;margin-top:8px;}
+
+.error-msg{font-size:12px;color:#f87171;margin-top:5px;display:none;}
+.field.err input,.field.err textarea{border-color:#f87171;}
+.field.err .error-msg{display:block;}
+
+@media(max-width:480px){
+  .quote-card{padding:24px 20px;}
+  .grid2{grid-template-columns:1fr;}
+  .main{padding:24px 16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">منافع · النشرة الشهرية</div>
+    <div class="header-title">انقلوا <span>عن…</span></div>
+    <div class="header-sub">شارك تجربتك أو رأيك في جملة صادقة — كلامك يصنع الفارق في النشرة</div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="form-wrap">
+
+    <!-- FORM -->
+    <div id="form-section">
+      <div class="month-row">
+        <label>الشهر والسنة:</label>
+        <select id="month">
+          <option value="">اختر الشهر</option>
+          <option>يناير</option><option>فبراير</option><option>مارس</option>
+          <option>إبريل</option><option>مايو</option><option>يونيو</option>
+          <option>يوليو</option><option>أغسطس</option><option>سبتمبر</option>
+          <option>أكتوبر</option><option>نوفمبر</option><option>ديسمبر</option>
+        </select>
+        <select id="year">
+          <option>2025</option><option selected>2026</option><option>2027</option>
+        </select>
+      </div>
+
+      <div class="quote-card">
+        <div class="qc-label">اكتب هنا</div>
+
+        <div class="grid2">
+          <div class="field" id="f-name">
+            <label><span>*</span> الاسم الكامل</label>
+            <input type="text" id="q-name" placeholder="اسمك الكامل">
+            <div class="error-msg">هذا الحقل مطلوب</div>
+          </div>
+          <div class="field" id="f-role">
+            <label><span>*</span> المسمى الوظيفي</label>
+            <input type="text" id="q-role" placeholder="مثال: محلل ائتماني">
+            <div class="error-msg">هذا الحقل مطلوب</div>
+          </div>
+        </div>
+
+        <div class="field" id="f-text">
+          <label><span>*</span> الاقتباس</label>
+          <div class="field-hint">اكتب ما تريد قوله</div>
+          <textarea id="q-text" placeholder="اكتب هنا..." oninput="updateCount()"></textarea>
+          <div class="char-count" id="char-count">0 حرف</div>
+          <div class="error-msg">هذا الحقل مطلوب</div>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="submitQuote()">إرسال الاقتباس ✓</button>
+      <div class="required-note">جميع الحقول المعلّمة بـ * مطلوبة</div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-wrap" id="result-section">
+      <div class="result-success">
+        <div class="big-icon">✅</div>
+        <h2>شكرًا! اقتباسك جاهز</h2>
+        <p>انسخ الكود وأرسله لمسؤولة النشرة</p>
+      </div>
+
+      <div class="result-preview" id="result-preview"></div>
+
+      <div class="code-box">
+        <div class="code-box-label">كود الاستيراد للمحرر</div>
+        <div class="code-box-hint">انسخي هذا الكود وأرسليه لمسؤولة النشرة — أو الصقيه مباشرة في المحرر</div>
+        <textarea class="code-textarea" id="result-code" readonly></textarea>
+        <button class="btn-copy" id="copy-btn" onclick="copyCode()">نسخ الكود 📋</button>
+      </div>
+
+      <button class="btn-restart" onclick="restart()">↩ إرسال اقتباس جديد</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function updateCount(){
+  var txt = document.getElementById('q-text').value;
+  document.getElementById('char-count').textContent = txt.length + ' حرف';
+}
+
+function submitQuote(){
+  var name = document.getElementById('q-name').value.trim();
+  var role = document.getElementById('q-role').value.trim();
+  var text = document.getElementById('q-text').value.trim();
+  var month = document.getElementById('month').value;
+  var year = document.getElementById('year').value;
+
+  var valid = true;
+  [['f-name','q-name'],['f-role','q-role'],['f-text','q-text']].forEach(function(pair){
+    var field = document.getElementById(pair[0]);
+    var inp = document.getElementById(pair[1]);
+    if(!inp.value.trim()){ field.classList.add('err'); valid=false; }
+    else field.classList.remove('err');
+  });
+  if(!valid) return;
+
+  // Build preview
+  var preview = document.getElementById('result-preview');
+  preview.innerHTML = '<div class="rp-name">'+name+'</div>'
+    +'<div class="rp-role">'+role+'</div>'
+    +'<div class="rp-divider"></div>'
+    +'<div class="rp-text">'+text+'</div>';
+
+  // Build import code
+  var data = {
+    type: 'quote',
+    month: month,
+    year: year,
+    quote: { name: name, role: role, text: text }
+  };
+  var code = btoa(encodeURIComponent(JSON.stringify(data)));
+  document.getElementById('result-code').value = code;
+
+  // Show result
+  document.getElementById('form-section').style.display = 'none';
+  document.getElementById('result-section').classList.add('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function copyCode(){
+  var code = document.getElementById('result-code').value;
+  navigator.clipboard.writeText(code).then(function(){
+    var btn = document.getElementById('copy-btn');
+    btn.textContent = '✅ تم النسخ!';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent='نسخ الكود 📋'; btn.classList.remove('copied'); }, 2500);
+  });
+}
+
+function restart(){
+  document.getElementById('form-section').style.display = 'block';
+  document.getElementById('result-section').classList.remove('show');
+  document.getElementById('q-name').value='';
+  document.getElementById('q-role').value='';
+  document.getElementById('q-text').value='';
+  document.getElementById('char-count').textContent='0 حرف';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
